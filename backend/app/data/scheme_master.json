@@ -1,0 +1,60 @@
+{
+  "_note": "Fictional schemes for the demo. In production build this from the AMFI NAV/scheme master (Regular<->Direct mapping by AMC + scheme name/AMFI code), AMFI TER disclosures, SID exit-load data and a returns vendor.",
+  "schemes": [
+    {"isin": "INFALP01R018", "amfi_code": "910001", "name": "Alpha Bluechip Fund - Regular Growth", "amc": "Alpha Mutual Fund",
+     "category": "Large Cap", "asset_class": "EQUITY", "plan": "REGULAR", "ter": 0.0165, "direct_isin": "INFALP01D012",
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.127, "return_5y": 0.139, "category_return_3y": 0.146, "category_return_5y": 0.158,
+     "nav_2018_01_31": 42.0,
+     "top_holdings": {"HDFC Bank": 0.095, "ICICI Bank": 0.082, "Reliance Industries": 0.079, "Infosys": 0.061, "Larsen & Toubro": 0.045, "TCS": 0.042, "Bharti Airtel": 0.040, "ITC": 0.036, "Axis Bank": 0.032, "State Bank of India": 0.030}},
+    {"isin": "INFALP01D012", "amfi_code": "910002", "name": "Alpha Bluechip Fund - Direct Growth", "amc": "Alpha Mutual Fund",
+     "category": "Large Cap", "asset_class": "EQUITY", "plan": "DIRECT", "ter": 0.0085,
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.140, "return_5y": 0.151, "category_return_3y": 0.146, "category_return_5y": 0.158,
+     "top_holdings": {"HDFC Bank": 0.095, "ICICI Bank": 0.082, "Reliance Industries": 0.079, "Infosys": 0.061, "Larsen & Toubro": 0.045, "TCS": 0.042, "Bharti Airtel": 0.040, "ITC": 0.036, "Axis Bank": 0.032, "State Bank of India": 0.030}},
+
+    {"isin": "INFEVR02R014", "amfi_code": "910011", "name": "Everest Large Cap Fund - Regular Growth", "amc": "Everest Mutual Fund",
+     "category": "Large Cap", "asset_class": "EQUITY", "plan": "REGULAR", "ter": 0.0172, "direct_isin": "INFEVR02D018",
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.152, "return_5y": 0.161, "category_return_3y": 0.146, "category_return_5y": 0.158,
+     "top_holdings": {"HDFC Bank": 0.088, "ICICI Bank": 0.078, "Reliance Industries": 0.070, "Infosys": 0.055, "TCS": 0.048, "Bharti Airtel": 0.046, "Larsen & Toubro": 0.040, "Kotak Mahindra Bank": 0.035, "Axis Bank": 0.030, "Sun Pharma": 0.025}},
+    {"isin": "INFEVR02D018", "amfi_code": "910012", "name": "Everest Large Cap Fund - Direct Growth", "amc": "Everest Mutual Fund",
+     "category": "Large Cap", "asset_class": "EQUITY", "plan": "DIRECT", "ter": 0.0090,
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.161, "return_5y": 0.170, "category_return_3y": 0.146, "category_return_5y": 0.158,
+     "top_holdings": {"HDFC Bank": 0.088, "ICICI Bank": 0.078, "Reliance Industries": 0.070, "Infosys": 0.055, "TCS": 0.048, "Bharti Airtel": 0.046, "Larsen & Toubro": 0.040, "Kotak Mahindra Bank": 0.035, "Axis Bank": 0.030, "Sun Pharma": 0.025}},
+
+    {"isin": "INFBCN03R010", "amfi_code": "910021", "name": "Beacon Flexi Cap Fund - Regular Growth", "amc": "Beacon Mutual Fund",
+     "category": "Flexi Cap", "asset_class": "EQUITY", "plan": "REGULAR", "ter": 0.0168, "direct_isin": "INFBCN03D014",
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.198, "return_5y": 0.205, "category_return_3y": 0.172, "category_return_5y": 0.181,
+     "top_holdings": {"HDFC Bank": 0.060, "ICICI Bank": 0.055, "Bajaj Finance": 0.048, "Persistent Systems": 0.039, "Trent": 0.035, "Dixon Technologies": 0.032, "Reliance Industries": 0.030, "Max Healthcare": 0.029, "Coforge": 0.027, "Cholamandalam Investment": 0.025}},
+    {"isin": "INFBCN03D014", "amfi_code": "910022", "name": "Beacon Flexi Cap Fund - Direct Growth", "amc": "Beacon Mutual Fund",
+     "category": "Flexi Cap", "asset_class": "EQUITY", "plan": "DIRECT", "ter": 0.0062,
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.210, "return_5y": 0.217, "category_return_3y": 0.172, "category_return_5y": 0.181,
+     "top_holdings": {"HDFC Bank": 0.060, "ICICI Bank": 0.055, "Bajaj Finance": 0.048, "Persistent Systems": 0.039, "Trent": 0.035, "Dixon Technologies": 0.032, "Reliance Industries": 0.030, "Max Healthcare": 0.029, "Coforge": 0.027, "Cholamandalam Investment": 0.025}},
+
+    {"isin": "INFCRS04R017", "amfi_code": "910031", "name": "Crest Tax Saver (ELSS) - Regular Growth", "amc": "Crest Mutual Fund",
+     "category": "ELSS", "asset_class": "EQUITY", "plan": "REGULAR", "ter": 0.0185, "direct_isin": "INFCRS04D011", "lock_in_years": 3,
+     "return_3y": 0.168, "return_5y": 0.176, "category_return_3y": 0.165, "category_return_5y": 0.170,
+     "top_holdings": {"ICICI Bank": 0.070, "HDFC Bank": 0.068, "Infosys": 0.050, "Reliance Industries": 0.045, "Mahindra & Mahindra": 0.040, "Bharti Airtel": 0.036, "NTPC": 0.030, "Tata Motors": 0.028, "Hindalco": 0.025, "Cipla": 0.022}},
+    {"isin": "INFCRS04D011", "amfi_code": "910032", "name": "Crest Tax Saver (ELSS) - Direct Growth", "amc": "Crest Mutual Fund",
+     "category": "ELSS", "asset_class": "EQUITY", "plan": "DIRECT", "ter": 0.0092, "lock_in_years": 3,
+     "return_3y": 0.178, "return_5y": 0.186, "category_return_3y": 0.165, "category_return_5y": 0.170,
+     "top_holdings": {"ICICI Bank": 0.070, "HDFC Bank": 0.068, "Infosys": 0.050, "Reliance Industries": 0.045, "Mahindra & Mahindra": 0.040, "Bharti Airtel": 0.036, "NTPC": 0.030, "Tata Motors": 0.028, "Hindalco": 0.025, "Cipla": 0.022}},
+
+    {"isin": "INFFLC05R013", "amfi_code": "910041", "name": "Falcon Short Duration Fund - Regular Growth", "amc": "Falcon Mutual Fund",
+     "category": "Short Duration Debt", "asset_class": "DEBT", "plan": "REGULAR", "ter": 0.0105, "direct_isin": "INFFLC05D017",
+     "return_3y": 0.069, "return_5y": 0.061, "category_return_3y": 0.068, "category_return_5y": 0.060},
+    {"isin": "INFFLC05D017", "amfi_code": "910042", "name": "Falcon Short Duration Fund - Direct Growth", "amc": "Falcon Mutual Fund",
+     "category": "Short Duration Debt", "asset_class": "DEBT", "plan": "DIRECT", "ter": 0.0035,
+     "return_3y": 0.076, "return_5y": 0.068, "category_return_3y": 0.068, "category_return_5y": 0.060},
+
+    {"isin": "INFGRN06R019", "amfi_code": "910051", "name": "Granite Multi Asset Allocation Fund - Regular Growth", "amc": "Granite Mutual Fund",
+     "category": "Multi Asset Allocation", "asset_class": "HYBRID", "plan": "REGULAR", "ter": 0.0190, "direct_isin": "INFGRN06D013",
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.155, "return_5y": 0.149, "category_return_3y": 0.149, "category_return_5y": 0.143},
+    {"isin": "INFGRN06D013", "amfi_code": "910052", "name": "Granite Multi Asset Allocation Fund - Direct Growth", "amc": "Granite Mutual Fund",
+     "category": "Multi Asset Allocation", "asset_class": "HYBRID", "plan": "DIRECT", "ter": 0.0055,
+     "exit_load_days": 365, "exit_load_pct": 0.01, "return_3y": 0.169, "return_5y": 0.163, "category_return_3y": 0.149, "category_return_5y": 0.143},
+
+    {"isin": "INFHRZ07D015", "amfi_code": "910061", "name": "Horizon Nifty 50 Index Fund - Direct Growth", "amc": "Horizon Mutual Fund",
+     "category": "Index Fund (Large Cap)", "asset_class": "EQUITY", "plan": "DIRECT", "ter": 0.0018,
+     "return_3y": 0.139, "return_5y": 0.152, "category_return_3y": 0.141, "category_return_5y": 0.153,
+     "top_holdings": {"HDFC Bank": 0.128, "ICICI Bank": 0.087, "Reliance Industries": 0.083, "Infosys": 0.050, "Bharti Airtel": 0.047, "Larsen & Toubro": 0.039, "ITC": 0.035, "TCS": 0.032, "Axis Bank": 0.030, "State Bank of India": 0.030}}
+  ]
+}

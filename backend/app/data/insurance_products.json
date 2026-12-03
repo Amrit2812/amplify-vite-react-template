@@ -1,0 +1,157 @@
+{
+  "_about": "Product terms used to rebuild benefit illustrations for policies clients already hold. Every number has a source; bonus rates are stored as a range because published secondary sources disagree. Re-verify each April against LIC's 'Results of Valuation' circular and each product's policy document.",
+  "as_of": "2026-12-03",
+  "market": {
+    "gsec_10y": 0.0725,
+    "gsec_source": "10-year G-sec ~7.25% after RBI's Oct-2026 action, per moneynwealth.in (28-Nov-2026). Update monthly.",
+    "ssv_spread_post_2024": 0.005,
+    "legacy_ssv_discount": 0.09,
+    "legacy_ssv_note": "Insurers' pre-Oct-2024 SSV factors implied ~9.5-10% discounting (asymmetrica.in analysis). 9% is used as an estimate; always replace with the insurer's surrender quote."
+  },
+  "sources": {
+    "LIC_736_BROCHURE": "LIC's Jeevan Labh sales brochure, UIN 512N304V03 (licindia.in, 2025): terms, paid-up rule, GSV factor tables, IRDAI benefit illustration (SA 2L, 25/16, premium 10,025).",
+    "LIC_736_POLICY_DOC_2020": "LIC's Jeevan Labh policy document (licindia.in, 2020): same GSV factor tables (Annexures 4-5); surrender after 2 full years' premiums.",
+    "LIC_714_LEAFLET": "LIC's New Endowment leaflet (licindia.in, Dec-2020 V02): GSV factor table for terms 12-35; paid-up after 2 years.",
+    "LIC_720_BROCHURE": "LIC's New Money Back 20 yrs sales brochure (licindia.in, 2025): 20% SA at years 5/10/15, 40% SA + bonuses at maturity, paid-up formula, GSV reduced by survival benefits paid.",
+    "LIC_721_BROCHURE": "LIC's New Money Back 25 yrs sales brochure (licindia.in, 2019): 15% SA at years 5/10/15/20.",
+    "BONUS_A": "aakashgarg.in 'LIC Bonus Rates 2024-25' (Jul-2026).",
+    "BONUS_B": "asymmetrica.in 'LIC Bonus Rates 2024-25 — SRB & FAB' v0.5.0 (May-2026), citing LIC Results of Valuation 31-03-2025 and licpolicyadvisor.in for FAB.",
+    "IRDAI_2024": "IRDAI (Insurance Products) Regulations 2024 + Master Circular IRDAI/ACTL/MSTCIR/MISC/89/6/2024 (12-Jun-2024): GSV floors 30/35/50/90%, SSV >= PV of paid-up benefits at <= 10y G-sec + 50bps, payable after 1 year; applies to products sold from 1-Oct-2024."
+  },
+  "gsv_bonus_factor_by_years_to_maturity": {
+    "_source": "Derived from LIC Jeevan Labh Annexure 5: identical factors across 16/21/25-yr terms when indexed by years remaining to maturity.",
+    "values": [35.00, 30.00, 27.06, 25.05, 23.38, 21.99, 20.85, 19.93, 19.18, 18.60, 18.16, 17.85, 17.66, 17.58, 17.58, 17.03, 16.58, 16.22, 15.93, 15.72, 15.55, 15.42, 15.28]
+  },
+  "products": [
+    {
+      "code": "LIC-ENDOWMENT",
+      "insurer": "LIC",
+      "name": "LIC's New Endowment Plan",
+      "plan_numbers": ["714", "914", "814"],
+      "match": ["new endowment"],
+      "kind": "PAR_ENDOWMENT",
+      "maturity_pct_sa": 1.0,
+      "ppt_equals_term": true,
+      "survival_benefits": [],
+      "srb": [
+        {"max_term": 15, "range": [35, 39]},
+        {"max_term": 20, "range": [39, 42]},
+        {"max_term": 99, "range": [45, 48]}
+      ],
+      "srb_sa_bonus_5l": 1,
+      "fab": [{"min_term": 15, "rate": 25}, {"min_term": 20, "rate": 70}, {"min_term": 25, "rate": 450}],
+      "gsv": "LIC_STANDARD",
+      "sources": ["LIC_714_LEAFLET", "BONUS_A", "BONUS_B"]
+    },
+    {
+      "code": "LIC-JEEVAN-ANAND",
+      "insurer": "LIC",
+      "name": "LIC's New Jeevan Anand",
+      "plan_numbers": ["715", "915", "815"],
+      "match": ["jeevan anand"],
+      "kind": "PAR_ENDOWMENT",
+      "maturity_pct_sa": 1.0,
+      "ppt_equals_term": true,
+      "survival_benefits": [],
+      "post_maturity_cover_to_age": 100,
+      "srb": [
+        {"max_term": 15, "range": [38, 45]},
+        {"max_term": 20, "range": [42, 45]},
+        {"max_term": 99, "range": [45, 47]}
+      ],
+      "srb_sa_bonus_5l": 1,
+      "fab": [{"min_term": 20, "rate": 25}, {"min_term": 25, "rate": 180}],
+      "gsv": "LIC_STANDARD",
+      "sources": ["BONUS_A", "BONUS_B"],
+      "notes": "GSV table assumed to follow LIC's standard endowment schedule; Jeevan Anand's own leaflet was not parsed."
+    },
+    {
+      "code": "LIC-JEEVAN-LABH",
+      "insurer": "LIC",
+      "name": "LIC's Jeevan Labh",
+      "plan_numbers": ["736", "936", "836"],
+      "match": ["jeevan labh"],
+      "kind": "PAR_ENDOWMENT",
+      "maturity_pct_sa": 1.0,
+      "term_ppt": {"16": 10, "21": 15, "25": 16},
+      "survival_benefits": [],
+      "srb": [
+        {"max_term": 16, "range": [35, 42]},
+        {"max_term": 21, "range": [37, 46]},
+        {"max_term": 99, "range": [39, 49]}
+      ],
+      "srb_sa_bonus_5l": 0,
+      "fab": [{"min_term": 16, "rate": 20}, {"min_term": 21, "rate": 80}, {"min_term": 25, "rate": 250}],
+      "gsv": "LIC_STANDARD",
+      "sources": ["LIC_736_BROCHURE", "LIC_736_POLICY_DOC_2020", "BONUS_A", "BONUS_B"]
+    },
+    {
+      "code": "LIC-MONEY-BACK-20",
+      "insurer": "LIC",
+      "name": "LIC's New Money Back Plan - 20 years",
+      "plan_numbers": ["720", "920", "820"],
+      "match": ["money back", "20"],
+      "kind": "PAR_MONEY_BACK",
+      "maturity_pct_sa": 0.40,
+      "term_ppt": {"20": 15},
+      "survival_benefits": [{"year": 5, "pct_sa": 0.20}, {"year": 10, "pct_sa": 0.20}, {"year": 15, "pct_sa": 0.20}],
+      "srb": [{"max_term": 99, "range": [33, 37]}],
+      "srb_sa_bonus_5l": 0,
+      "fab": [],
+      "fab_unknown": true,
+      "gsv": "LIC_STANDARD",
+      "sources": ["LIC_720_BROCHURE", "BONUS_A"],
+      "notes": "Single bonus source (36 / 37 per 1000); range widened by 10% downwards. FAB not published in sources reviewed — taken as nil."
+    },
+    {
+      "code": "LIC-MONEY-BACK-25",
+      "insurer": "LIC",
+      "name": "LIC's New Money Back Plan - 25 years",
+      "plan_numbers": ["721", "921", "821"],
+      "match": ["money back", "25"],
+      "kind": "PAR_MONEY_BACK",
+      "maturity_pct_sa": 0.40,
+      "term_ppt": {"25": 20},
+      "survival_benefits": [{"year": 5, "pct_sa": 0.15}, {"year": 10, "pct_sa": 0.15}, {"year": 15, "pct_sa": 0.15}, {"year": 20, "pct_sa": 0.15}],
+      "srb": [{"max_term": 99, "range": [37, 42]}],
+      "srb_sa_bonus_5l": 0,
+      "fab": [],
+      "fab_unknown": true,
+      "gsv": "LIC_STANDARD",
+      "sources": ["LIC_721_BROCHURE", "BONUS_A"],
+      "notes": "PPT of 20 years assumed; confirm from policy schedule."
+    },
+    {
+      "code": "GENERIC-PAR",
+      "insurer": "Any",
+      "name": "Other with-profit endowment / money-back",
+      "plan_numbers": [],
+      "match": [],
+      "kind": "PAR_ENDOWMENT",
+      "maturity_pct_sa": 1.0,
+      "survival_benefits": [],
+      "srb": [{"max_term": 99, "range": [30, 45]}],
+      "srb_sa_bonus_5l": 0,
+      "fab": [],
+      "gsv": "REGULATORY_MIN",
+      "sources": ["IRDAI_2024"],
+      "notes": "Enter the bonus rate from the latest bonus statement for an accurate result."
+    },
+    {
+      "code": "GENERIC-GUARANTEED",
+      "insurer": "Any",
+      "name": "Non-par guaranteed savings / income plan",
+      "plan_numbers": [],
+      "match": ["guaranteed"],
+      "kind": "NONPAR_GUARANTEED",
+      "maturity_pct_sa": 0,
+      "survival_benefits": [],
+      "srb": [{"max_term": 99, "range": [0, 0]}],
+      "fab": [],
+      "gsv": "REGULATORY_MIN",
+      "sources": ["IRDAI_2024"],
+      "notes": "Benefits are contractual — enter the guaranteed income / maturity schedule from the policy document."
+    }
+  ],
+  "pending_verification": ["LIC Jeevan Umang (745/945)", "LIC Jeevan Lakshya (733/933)", "LIC Bima Jyoti (860)", "Private-insurer par plans"]
+}

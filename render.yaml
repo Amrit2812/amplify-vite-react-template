@@ -1,0 +1,13 @@
+# One-click deploy on Render (render.com): New + → Blueprint → pick this repository.
+services:
+  - type: web
+    name: secondopinion
+    runtime: python
+    plan: free
+    branch: secondopinion-app
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/insurance/products
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
