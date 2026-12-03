@@ -4,7 +4,7 @@ services:
     name: secondopinion
     runtime: python
     plan: free
-    branch: secondopinion-app
+    branch: main
     buildCommand: pip install -r requirements.txt
     startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/insurance/products
