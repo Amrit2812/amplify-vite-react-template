@@ -17,6 +17,16 @@ consent it pulls **MUTUAL_FUNDS** and **INSURANCE_POLICIES** data and produces t
    It gives a dated verdict (e.g. *"Don't pay the next premium — surrender on 05 Feb 2027"*) and a
    household exit timeline that starts with buying term cover.
 
+It also shows a **returns view** of the funds: XIRR per fund and overall, invested vs current value,
+unrealised gains split long-term / short-term, losses that can be booked, gains booked this year,
+the tax-free LTCG left, and the tax if everything were sold today.
+
+**Client journey:** sign in (mobile OTP, Google or Apple) → enter PAN (name, age, income estimate and
+loans are fetched from PAN and the credit report; new tax regime assumed) → choose investing style →
+link accounts through the AA with the verified mobile → see what we found and what it is worth →
+accept the fee to unlock the dated step-by-step plan → mark each step done. Everything from
+onboarding can be changed later under **More → Profile**.
+
 The client-facing UI is a **mobile-first installable web app (PWA)**. It can also be wrapped as an
 Android/iOS app with Capacitor or a Trusted Web Activity.
 
@@ -36,7 +46,37 @@ python -m pytest -q                           # from backend/
    Open it on your phone. To install it, use **Add to Home Screen**.
 
 Notes: on the free plan the app sleeps after 15 minutes with no visitors. The first visit after
-that takes about a minute. Demo data is kept in memory, so it resets when the app sleeps.
+that takes about a minute. The free plan uses a SQLite file that is wiped on every restart, so accounts
+reset — add a Postgres database (`DATABASE_URL`) before real use.
+
+## Configuration (environment variables)
+
+| Variable | Purpose |
+|---|---|
+| `APP_SECRET` | Required in production. Encrypts PAN (Fernet), hashes OTPs and PAN look-ups. Render generates it. |
+| `DATABASE_URL` | Postgres URL (`postgres://…`). Default: local SQLite file. |
+| `DEMO_MODE` | `true`: OTP shown on screen, PAN and credit data simulated. **Set `false` for real clients.** |
+| `SMS_PROVIDER`, `MSG91_AUTH_KEY`, `MSG91_TEMPLATE_ID` | Real SMS OTP via MSG91 (needs a DLT-registered template). |
+| `GOOGLE_CLIENT_ID` | Google sign-in. Google Cloud Console → APIs & Services → Credentials → OAuth client (Web), add the site URL as an authorised JavaScript origin. |
+| `APPLE_CLIENT_ID`, `APPLE_REDIRECT_URI` | Sign in with Apple. Apple Developer account → Identifiers → Services ID (this is the client ID); register the domain and return URL. |
+| `PAN_PROVIDER`, `BUREAU_PROVIDER` | `mock` today. Real PAN-KYC and credit-bureau vendors plug in to `backend/app/providers.py`. |
+| `FEE_PCT`, `FEE_CAP`, `FEE_TERMS_VERSION` | Success fee: 20% of the projected gain, capped at ₹1,51,000 (SEBI fixed-fee limit). Changing the terms version makes clients re-accept. |
+| `ADMIN_TOKEN` | Enables adviser endpoints (`/api/admin/...`: add notes, mark fee paid). |
+| `COOKIE_SECURE` | `true` behind HTTPS. |
+| `RIA_NAME`, `RIA_REG_NO` | Shown in the app. |
+
+## The fee model and SEBI rules
+
+The client sees the findings and their value free. To see the plan they accept a fee of
+`FEE_PCT` × projected gain (MF switch benefit over the horizon + extra wealth from insurance exits),
+**fixed at acceptance** and charged only after every plan step is marked done.
+
+SEBI's Investment Adviser rules allow only two fee modes for individual clients: up to 2.5% of assets
+under advice a year, or a fixed fee of up to ₹1,51,000 per family a year (Master Circular,
+27-Jun-2025). A percentage-of-savings success fee is not one of them. The app therefore freezes the
+amount as a fixed fee and caps it at ₹1,51,000. **Have a compliance professional review this model
+before charging clients.** Also note that some switches are scheduled up to 3 years out, so "after
+every step" can mean a long wait for the fee.
 
 The default AA is a **simulator** (`MockAAClient`) that serves a realistic demo portfolio.
 All fund and insurer names in it are fictional.
@@ -129,10 +169,15 @@ backend/app/
   engine/illustration.py  Policy projector: GSV/SSV, bonuses, paid-up values, year-by-year illustration
   engine/insurance.py  Exit strategies, NPV ranking, household exit plan, cover adequacy
   data/insurance_products.json  Product terms, bonus ranges, sources
-  audit.py             Append-only audit trail (SQLite)
+  engine/returns.py    XIRR, invested vs value, unrealised ST/LT gains, realised gains by FY
+  db.py                SQLAlchemy models: users, sessions, OTPs, clients, fee agreements, actions, audit
+  auth.py              Mobile OTP (hashed, expiring, rate-limited), Google/Apple ID-token checks, cookies
+  providers.py         SMS (MSG91 / demo), PAN and credit-bureau providers (demo)
+  advice.py            Profile → engine inputs, tax slab, action plan, fee quote, locked view
+  settings.py          Environment configuration and encryption helpers
   main.py              FastAPI API + static frontend
 frontend/              Mobile-first PWA (vanilla JS, hash routes, no build step):
-                       onboarding → AA consent → Home / Funds / Switch / Insurance / More
+                       sign-in → PAN → risk → AA consent → Home / Funds / Switch / Insurance / More
 ```
 
 ## Needed before production
@@ -158,11 +203,16 @@ frontend/              Mobile-first PWA (vanilla JS, hash routes, no build step)
 - Production option: fetch surrender quotes through insurer APIs or Bima Central once available,
   with the client's consent.
 
+**Identity, PAN and credit data**
+- Contracts with a PAN-verification (KYC) vendor and a credit bureau or licensed partner; implement
+  them in `providers.py`. A bureau pull needs the client's explicit consent (captured in the app).
+- MSG91 (or another SMS provider) with a DLT-registered OTP template; Google and Apple client IDs.
+
 **SEBI RIA compliance**
-- Client risk profiling questionnaire.
-- Advisory agreement and fee billing.
-- Persistent client store (encrypted, with India data residency).
-- Advisor login and role-based access.
+- Compliance review of the fee model (see above); fee collection (payment link / UPI mandate).
+- Full risk-profiling questionnaire (the app asks a single question today).
+- Advisory agreement e-signature.
+- Postgres in India (data residency), backups, adviser login and role-based access.
 - Keep records for 5 years. The audit log covers consent, data fetch, reports and notes.
 - Investor charter and grievance redressal (SCORES) links.
 

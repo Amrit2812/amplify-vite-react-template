@@ -275,3 +275,27 @@ def test_household_review_demo():
     assert by["LIC's New Endowment Plan"]["recommendation"] == "CONTINUE"
     assert out["savings_premium"] > 300_000 and out["exits"] >= 2
     assert out["timeline"][0]["verdict"] == "DO_FIRST"               # buy term cover before exiting
+
+
+def test_returns_view_xirr_and_gain_split():
+    from app.engine.returns import fund_returns, portfolio_returns
+    from app.aa.mock_client import MockAAClient
+    from app.aa.base import ConsentRequest
+    aa = MockAAClient()
+    st = aa.approve(aa.create_consent(ConsentRequest(customer_vua="1@aa")).handle, True)
+    d = normalise(aa.fetch(st.consent_id), load_scheme_master(), date(2026, 12, 3))
+    r = portfolio_returns(d["holdings"], ClientProfile(), date(2026, 12, 3))
+    assert abs(r["value"] - sum(f["value"] for f in r["funds"])) < 1
+    assert 0.05 < r["xirr"] < 0.25
+    u = r["unrealised"]
+    # gains split ST/LT plus losses must equal total unrealised gain (before grandfathering uplift)
+    assert u["st_gain"] + u["lt_gain"] - u["st_loss"] - u["lt_loss"] <= r["gain"] + 1
+    assert r["realised_by_fy"] and r["ltcg_exemption_left"] == C.EQUITY_LTCG_EXEMPTION
+    loser = next(f for f in r["funds"] if f["gain"] < 0)
+    assert loser["unrealised"]["lt_loss"] > 0 and loser["xirr"] < 0
+    # Simple check: one buy of 100 → 121 after exactly two years ≈ 10% XIRR
+    h = d["holdings"][0].model_copy(deep=True)
+    h.transactions = [Transaction(txn_date=date(2024, 12, 3), txn_type="BUY", units=1, nav=100, amount=100)]
+    h.units, h.nav = 1, 121
+    h.lots, _ = build_lots(h)
+    assert abs(fund_returns(h, date(2026, 12, 3))["xirr"] - 0.10) < 0.002

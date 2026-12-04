@@ -7,7 +7,21 @@ services:
     branch: main
     buildCommand: pip install -r requirements.txt
     startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /api/insurance/products
+    healthCheckPath: /api/auth/config
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: APP_SECRET          # encrypts PAN, signs OTPs — generated once by Render
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_MODE           # OTP shown on screen; PAN / credit data simulated. Set false for real clients.
+        value: "true"
+      - key: RIA_NAME
+        value: Your RIA Firm
+      - key: RIA_REG_NO
+        value: INA000000000
+      # Add when ready (Render → Environment): GOOGLE_CLIENT_ID, APPLE_CLIENT_ID, APPLE_REDIRECT_URI,
+      # SMS_PROVIDER=msg91 + MSG91_AUTH_KEY + MSG91_TEMPLATE_ID, DATABASE_URL (Postgres), ADMIN_TOKEN

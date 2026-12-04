@@ -1,5 +1,5 @@
 // App-shell cache; API calls always go to the network (financial data must be fresh).
-const CACHE = "so-shell-v2";
+const CACHE = "so-shell-v3";
 const SHELL = ["/", "/static/app.css", "/static/app.js", "/static/icon.svg", "/static/manifest.webmanifest"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
